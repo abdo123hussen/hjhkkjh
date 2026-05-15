@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكرى خطوبتنا | رسالة في ظرف لآلاء</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(120deg, #2b1a2e, #1e2a3a);
+            color: #f3e8ff;
+            padding: 30px 20px 60px;
+            direction: rtl;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,240,0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ffb7c5;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #ffdfe6;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: #ff6f91;
+            color: white;
+            border-color: white;
+            box-shadow: 0 0 15px #ff9fae;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #ff8aa8;
+            color: white;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        .tab-pane.active-pane {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(20, 15, 35, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 55px;
+            padding: 30px 25px 40px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,215,215,0.2);
+        }
+
+        /* مكان الصورة - ثابت بدون زر */
+        .image-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .image-frame {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: #2e1f36;
+            margin: 0 auto 15px;
+            border: 4px solid #ff9eb5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* نظام الظرف */
+        .envelope-container {
+            margin: 20px 0;
+        }
+
+        .envelope {
+            background: #fdebd0;
+            border-radius: 30px;
+            text-align: center;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #ffb48a;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+            background: #ffefdf;
+        }
+
+        .envelope-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .envelope h4 {
+            font-size: 1.5rem;
+            color: #b34e39;
+        }
+
+        .envelope p {
+            color: #a15844;
+            font-size: 0.9rem;
+        }
+
+        .letter {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease-out;
+            background: #fffaf5;
+            border-radius: 35px;
+            margin-top: 5px;
+            color: #2e241f;
+        }
+
+        .letter.open {
+            max-height: 600px;
+            padding: 25px 22px;
+            margin-top: 20px;
+            border: 1px solid #ffcdb5;
+        }
+
+        .letter-inner {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            border-right: 6px solid #ff7b62;
+            padding-right: 18px;
+        }
+
+        .letter-inner p {
+            margin: 12px 0;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #c24b36;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- مكان الصورة - أنت اللي هتضيف الصورة هنا -->
+    <div class="image-area">
+        <div class="image-frame">
+            <img id="profileImage" src="" alt="صورة خطيبتي آلاء">
+        </div>
+        <p style="color:#ffb7c5; font-size:13px; margin-top:5px;">🖼️ آلاء حبيبتي</p>
+    </div>
+
+    <!-- أزرار اللغات -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="arabic">🌹 العربية</button>
+        <button class="tab-btn" data-tab="english">💌 English</button>
+        <button class="tab-btn" data-tab="romance">✨ رومانسي</button>
+    </div>
+
+    <!-- تبويب العربية -->
+    <div class="tab-pane active-pane" id="arabic">
+        <div class="envelope-container">
+            <div class="envelope" onclick="toggleLetter(this)">
+                <div class="envelope-icon">✉️ 📩</div>
+                <h4>رسالة من القلب</h4>
+                <p>اضغط لتفتح الظرف</p>
+            </div>
+            <div class="letter">
+                <div class="letter-inner">
+                    <p>🌹 حبيبتي آلاء،</p>
+                    <p>اليوم سنة كاملة وأجمل قصة حب في حياتي بقت أكتر من حلم. سنة وأنا بدعي ربنا يخليكي ليا.</p>
+                    <p>أنتِ النعمة والضحكة والسند. كل يوم بحبك أكتر، وكل ثانية جنبك بتخليني أحس إن الدنيا لسه فيها خير.</p>
+                    <p>كل سنة وانتي خطيبتي وحبيبتي، والسنة الجاية إن شاء الله تكون سنتنا واحنا مع بعض في بيت واحد.</p>
+                    <div class="signature">💍 خطيبك دايمًا معاكِ 💍</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تبويب الإنجليزية -->
+    <div class="tab-pane" id="english">
+        <div class="envelope-container">
+            <div class="envelope" onclick="toggleLetter(this)">
+                <div class="envelope-icon">💌 ✉️</div>
+                <h4>Love Letter</h4>
+                <p>Click to open</p>
+            </div>
+            <div class="letter">
+                <div class="letter-inner">
+                    <p>💖 My dearest Alaa,</p>
+                    <p>One full year since the most beautiful day of my life. Every single day I fall in love with you even more.</p>
+                    <p>You are my dream, my peace, and my happiness. I can't wait to spend forever with you.</p>
+                    <p>Happy engagement anniversary, my love. You are my everything.</p>
+                    <div class="signature">Yours always, Your fiancé ❤️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تبويب رومانسي -->
+    <div class="tab-pane" id="romance">
+        <div class="envelope-container">
+            <div class="envelope" onclick="toggleLetter(this)">
+                <div class="envelope-icon">💗 🌸</div>
+                <h4>رسالة غزل</h4>
+                <p>اضغط وشوف كلام الحب</p>
+            </div>
+            <div class="letter">
+                <div class="letter-inner">
+                    <p>💞 آلاء.. اسمك وردة، وقلبك مملكة، وعنيكي بحر من السعادة.</p>
+                    <p>بحبك حب ما اتوصفش، وكل يوم بحس إني مغرم فيك من جديد. سنة حب جميلة، وسنين أجمل جاية.</p>
+                    <p>ربنا يحفظك ليا ويخليكي نور حياتي. أنتِ أجمل هدية من ربنا.</p>
+                    <div class="signature">🌹 بحبك أكتر من كل الكلام 🌹</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>⭐ سنة حب سعيدة يا آلاء — كل سنة وانتي خطيبتي وحبيبتي ⭐</footer>
+</div>
+
+<script>
+    // فتح وإغلاق الظرف
+    function toggleLetter(envelopeElement) {
+        const container = envelopeElement.closest('.envelope-container');
+        const letterDiv = container.querySelector('.letter');
+        if (letterDiv) {
+            letterDiv.classList.toggle('open');
+        }
+    }
+
+    // التبديل بين التبويبات
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(btn => btn.classList.remove('active'));
+            panes.forEach(pane => pane.classList.remove('active-pane'));
+            tab.classList.add('active');
+            const tabId = tab.getAttribute('data-tab');
+            const activePane = document.getElementById(tabId);
+            if (activePane) activePane.classList.add('active-pane');
+        });
+    });
+
+    // =====================================================
+    // 👇👇👇 هون حط رابط صورة خطيبتك 👇👇👇
+    // =====================================================
+    // مثال: لو الصورة في نفس المجلد اسمها alaa.jpg -> "alaa.jpg"
+    // لو الصورة من الانترنت -> "https://example.com/alaa.jpg"
+    
+    const myImage = document.getElementById('profileImage');
+    myImage.src = "1000120564.jpg ";   // غيّر هذا الرابط
+    
+    // لو ما حطيت رابط، هتظهر صورة افتراضية (اختياري)
+    if (myImage.src === "" || myImage.src === window.location.href + "1000120564.jpg") {
+        myImage.src = "https://www.w3schools.com/howto/img_avatar.png"; // صورة رمزية مؤقتة
+    }
+</script>
+</body>
+</html>
